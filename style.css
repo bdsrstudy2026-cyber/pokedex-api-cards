@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Título principal con degradado */
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    background: linear-gradient(90deg, #a855f7, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+}
+
+/* Cuadrícula responsiva */
+.pokemon-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 40px;
+}
+
+/* Tarjetas estilo Glassmorphism */
+.pokemon-block {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+}
+
+.pokemon-block:hover {
+    transform: translateY(-8px);
+    border-color: #7c3aed;
+    box-shadow: 0 15px 35px rgba(124, 58, 237, 0.25);
+}
+
+/* Contenedor circular de la imagen */
+.img-container {
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.35) 0%, rgba(16, 185, 129, 0.1) 100%);
+    border: 2px solid rgba(124, 58, 237, 0.4);
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 15px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.pokemon-block:hover .img-container {
+    transform: scale(1.08);
+}
+
+.img-container img {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* Número de Pokédex (etiqueta pill) */
+.pokemon-block p:nth-child(2) {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+/* Nombre del Pokémon */
+.name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* Paginación centrada y estilizada */
+nav.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.pagination {
+    gap: 15px;
+}
+
+.page-item .page-link {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px !important;
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.page-item .page-link:hover {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
+}
+
+/* Spinner centrado */
+#spinner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3rem;
+    height: 3rem;
+    z-index: 1000;
+}
+
+/* Diseño Responsivo para tablets y celulares */
+@media (max-width: 768px) {
+    .pokemon-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .pokemon-container {
+        grid-template-columns: 1fr;
+    }
+    .title {
+        font-size: 2.2rem;
+    }
+}
