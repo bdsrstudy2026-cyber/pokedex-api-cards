@@ -4,7 +4,7 @@ Pokédex web interactiva que consume la PokéAPI para generar tarjetas dinámica
 
 **Demo:** _https://bdsrstudy2026-cyber.github.io/pokedex-api-cards/_
 
-![Captura de la Pokédex](docs/img/captura.png)
+![Captura de la Pokédex](docs/img/pokedex_pag_1.jpeg)
 
 ## Qué incluye
 
